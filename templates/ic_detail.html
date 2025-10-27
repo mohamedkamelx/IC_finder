@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IC Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        .detail-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        .chip-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+        .chip-image {
+            max-width: 300px;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        .pins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .pin-info-box {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            text-align: center;
+            min-width: 80px;
+        }
+        .pin-info-box strong {
+            color: #667eea;
+            display: block;
+        }
+        .info-badge {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="max-width: 1200px;">
+        <div class="detail-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="mb-1">{{ ic.name }}</h2>
+                    <p class="text-muted mb-0">{{ ic.description }}</p>
+                </div>
+                <button class="btn btn-outline-primary" onclick="window.history.back()">
+                    <i class="bi bi-arrow-left me-2"></i>Back
+                </button>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <h5 class="mb-3">IC Information</h5>
+                    <div class="info-badge">
+                        <strong>Creator:</strong>
+                        <div>{{ ic.creator.username }}</div>
+                    </div>
+                    <div class="info-badge">
+                        <strong>Total Pins:</strong>
+                        <div>{{ ic.pinss.count }}</div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div class="chip-section">
+                        {% if ic.image %}
+                        <img src="{{ ic.image.url }}" alt="{{ ic.name }}" class="chip-image">
+                        {% else %}
+                        <div class="chip-image d-flex align-items-center justify-content-center bg-light">
+                            <i class="bi bi-cpu" style="font-size: 4rem; color: #667eea;"></i>
+                        </div>
+                        {% endif %}
+                        
+                        <h5 class="mb-3">Pin Configuration</h5>
+                        <div class="pins-grid">
+                            {% for pin in ic.pinss.all %}
+                            <div class="pin-info-box">
+                                <strong>{{ pin.name }}</strong>
+                                <div>{{ pin.value }}V</div>
+                            </div>
+                            {% empty %}
+                            <div class="text-muted">No pins configured</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

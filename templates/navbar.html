@@ -1,0 +1,112 @@
+<style>
+    
+        /* Glassmorphism Navbar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            color: white;
+            border-radius: 25px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            outline: none;
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    .glass-login-btn {
+        background: rgba(0, 255, 255, 0.25); /* subtle cyan tint */
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        backdrop-filter: blur(5px);
+        border-radius: 20px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .glass-login-btn:hover {
+        background: rgba(0, 255, 255, 0.35);
+        border-color: rgba(255, 255, 255, 0.6);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0, 255, 255, 0.3);
+    }
+</style>
+<!-- Navbar -->
+    <nav class="navbar navbar-expand-lg glass-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'landing'%}">
+                <i class="fas fa-microchip me-2"></i>IC Finder
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto d-flex align-items-center flex-wrap">
+                    <div class="search-container me-3">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="form-control glass-input" placeholder="Search ICs...">
+                    </div>
+                    <button class="glass-btn me-2" onclick="window.location.href='{% url 'list' %}'">
+                        <i class="fas fa-list me-2"></i>IC List
+                    </button>
+                    {%if user.is_authenticated%}
+                    <button class="glass-btn me-2" onclick="window.location.href='{% url 'add-ic' %}'">
+                        <i class="fas fa-plus me-2"></i>Add IC
+                    </button>
+                    {%endif%}
+                    {%if user.is_authenticated%}
+                    <button class="glass-btn" onclick="window.location.href='{% url 'logout' %}'">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </button>
+                    {%else%}
+                    <button class="glass-btn glass-login-btn" onclick="window.location.href='{% url 'login' %}'">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login
+                    </button>
+                    {%endif%}
+
+                </div>
+            </div>
+        </div>
+    </nav>
